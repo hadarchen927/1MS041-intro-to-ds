@@ -27,7 +27,7 @@ An important distinction runs through the assignment:
 Assume independent, identically distributed counts:
 
 $$
-X_i\sim\operatorname{Poisson}(\lambda),
+X_i\sim\text{Poisson}(\lambda),
 \qquad
 P(X_i=k)=e^{-\lambda}\frac{\lambda^k}{k!}.
 $$
@@ -39,7 +39,7 @@ For the Poisson distribution:
 $$
 E[X_i]=\lambda,
 \qquad
-\operatorname{Var}(X_i)=\lambda.
+\text{Var}(X_i)=\lambda.
 $$
 
 These are assumptions about the count model. Equal non-overlapping intervals alone would not prove independence or the Poisson law; the exercise explicitly assumes them.
@@ -94,24 +94,24 @@ The sample mean is unbiased:
 $$
 E[\widehat\lambda]=\lambda,
 \qquad
-\operatorname{Bias}(\widehat\lambda)=0.
+\text{Bias}(\widehat\lambda)=0.
 $$
 
 Independence lets us add variances:
 
 $$
-\operatorname{Var}(\widehat\lambda)
-=\frac{1}{n^2}\sum_{i=1}^n\operatorname{Var}(X_i)
+\text{Var}(\widehat\lambda)
+=\frac{1}{n^2}\sum_{i=1}^n\text{Var}(X_i)
 =\frac{\lambda}{n}.
 $$
 
 Therefore:
 
 $$
-\operatorname{SE}(\widehat\lambda)=\sqrt{\frac{\lambda}{n}},
+\text{SE}(\widehat\lambda)=\sqrt{\frac{\lambda}{n}},
 \qquad
-\operatorname{MSE}(\widehat\lambda)
-=\operatorname{Var}(\widehat\lambda)+\operatorname{Bias}(\widehat\lambda)^2
+\text{MSE}(\widehat\lambda)
+=\text{Var}(\widehat\lambda)+\text{Bias}(\widehat\lambda)^2
 =\frac{\lambda}{n}.
 $$
 
@@ -156,7 +156,7 @@ This transformation handles positivity. It does not eliminate every floating-poi
 For independent Normal observations, the log-likelihood is a sum of log densities. Its negative is:
 
 $$
-\operatorname{NLL}(\mu,\sigma)
+\text{NLL}(\mu,\sigma)
 =\frac n2\log(2\pi)+n\log\sigma
 +\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2.
 $$
@@ -164,7 +164,7 @@ $$
 Substitute sigma = exp(eta):
 
 $$
-\operatorname{NLL}(\mu,\eta)
+\text{NLL}(\mu,\eta)
 =\frac n2\log(2\pi)+n\eta
 +\frac12e^{-2\eta}\sum_{i=1}^n(x_i-\mu)^2.
 $$
@@ -388,13 +388,13 @@ E[X^2]=\int_0^1x^2(2x)\,dx=\frac12,
 $$
 
 $$
-\operatorname{Var}(X)=\frac12-\left(\frac23\right)^2=\frac1{18}.
+\text{Var}(X)=\frac12-\left(\frac23\right)^2=\frac1{18}.
 $$
 
 For n independent samples, the theoretical standard error of the sample mean is:
 
 $$
-\operatorname{MCSE}(\overline X_n)=\sqrt{\frac1{18n}}.
+\text{MCSE}(\overline X_n)=\sqrt{\frac1{18n}}.
 $$
 
 Here MCSE measures the simulation variation in the estimated target mean. In Assignment 1, coverage MCSE instead measures uncertainty in an estimated coverage proportion. Both are standard errors of Monte Carlo estimates, applied to different quantities.
