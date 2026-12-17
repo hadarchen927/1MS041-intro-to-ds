@@ -218,8 +218,14 @@ R = ((X_val - rebuilt)**2).sum(axis=1).mean()
 ```
 
 $$
-q=\min\left\{k:\frac{\sum_{j=1}^k\lambda_j}{\sum_j\lambda_j}\ge0.90\right\},
-\qquad R=\frac1m\sum_{i=1}^{m}\lVert x_i-\hat x_i\rVert^2.
+C_k=\frac{\sum_{j=1}^{k}\lambda_j}{\sum_j\lambda_j},
+\qquad C_{q-1}<0.90\le C_q.
+$$
+
+Choose the first $q$ that reaches 90% cumulative variance. For validation error, sum over pixels first and average over the $m$ images.
+
+$$
+R=\frac{1}{m}\sum_{i=1}^{m}\lVert x_i-\hat x_i\rVert^2.
 $$
 
 | Check | Result |
